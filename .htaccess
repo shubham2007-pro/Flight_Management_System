@@ -1,0 +1,7 @@
+# Simplified Root .htaccess
+# Only use the most basic security if allowed
+
+# Try one thing at a time. If this still gives 500, delete this file entirely.
+<FilesMatch "\.(sql|env|log)$">
+    Deny from all
+</FilesMatch>
