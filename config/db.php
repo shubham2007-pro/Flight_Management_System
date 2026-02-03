@@ -1,34 +1,24 @@
 <?php
-// config/db.php
-
-// Dynamically detect the project's base URL
 if (!defined('APP_ROOT')) {
     $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://');
     $host = $_SERVER['HTTP_HOST'];
     
-    // 1. Physical path to the project root
     $proj_root_phys = str_replace('\\', '/', dirname(__DIR__));
     
-    // 2. Physical path to the currently executing script
     $curr_script_phys = str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME']);
     
-    // 3. Web path to the currently executing script
     $curr_script_web = str_replace('\\', '/', $_SERVER['SCRIPT_NAME']);
-    
-    // 4. Find the relative physical path from project root to current script
-    // e.g., if root is /fms and script is /fms/public/index.php, diff is /public/index.php
+
     $diff = str_ireplace($proj_root_phys, '', $curr_script_phys);
-    
-    // 5. Remove that same relative suffix from the web path to get the project web root
+
     $web_root = substr($curr_script_web, 0, strlen($curr_script_web) - strlen($diff));
     
-    // Ensure it ends with a slash
     $web_root = rtrim($web_root, '/') . '/';
     
     define('APP_ROOT', $protocol . $host . $web_root);
 }
 
-// $host = 'localhost'; // Using 127.0.0.1 instead of localhost for Windows compatibility
+// $host = 'localhost'; // 
 // $dbname = 'fms_db';
 // $username = 'root';
 // $password = ''; // Default XAMPP password

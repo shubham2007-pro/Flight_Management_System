@@ -1,5 +1,4 @@
 <?php
-// admin/airports.php
 require_once '../includes/functions.php';
 require_once '../config/db.php';
 requireAdmin();
@@ -34,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Handle Delete
 if ($action === 'delete' && isset($_GET['id'])) {
-    // Ideally should check for CSRF here too via a form, skipping for brevity in GET link but recommended to change
+    
     $stmt = $pdo->prepare("DELETE FROM airports WHERE id = ?");
     try {
         $stmt->execute([$_GET['id']]);

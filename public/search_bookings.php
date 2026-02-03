@@ -5,13 +5,13 @@ if (!isAdmin()) header('Location: index.php');
 
 $name = $_GET['name'] ?? '';
 $flight_number = $_GET['flight_number'] ?? '';
-$booking_date = $_GET['booking_date'] ?? '';  // Assume added timestamp to bookings table if needed
+$booking_date = $_GET['booking_date'] ?? '';  
 
 $query = "SELECT b.*, u.username, f.flight_number FROM bookings b JOIN users u ON b.user_id = u.id JOIN flights f ON b.flight_id = f.id WHERE 1=1";
 $params = [];
 if ($name) { $query .= " AND b.passenger_name LIKE ?"; $params[] = "%$name%"; }
 if ($flight_number) { $query .= " AND f.flight_number LIKE ?"; $params[] = "%$flight_number%"; }
-if ($booking_date) { $query .= " AND DATE(b.created_at) = ?"; $params[] = $booking_date; }  // Add created_at column to bookings if not there
+if ($booking_date) { $query .= " AND DATE(b.created_at) = ?"; $params[] = $booking_date; } 
 
 $stmt = $pdo->prepare($query);
 $stmt->execute($params);

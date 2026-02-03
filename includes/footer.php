@@ -1,4 +1,4 @@
-    </div> <!-- End Main Container -->
+    </div> 
     <footer>
         <div class="container" style="text-align: center; margin-top: 50px; padding: 20px; border-top: 1px solid #333;">
             <p> <?php

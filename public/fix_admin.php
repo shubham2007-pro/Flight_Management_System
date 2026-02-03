@@ -5,7 +5,6 @@ $password = 'admin123';
 $hash = password_hash($password, PASSWORD_DEFAULT);
 
 try {
-    // strict check for username 'admin'
     $stmt = $pdo->prepare("UPDATE users SET password = :pass WHERE username = 'admin'");
     $stmt->execute(['pass' => $hash]);
 
@@ -13,8 +12,7 @@ try {
         echo "Admin password updated successfully to: " . $password . "<br>";
         echo "Hash: " . $hash;
     } else {
-        // If rowCount is 0, maybe the user doesn't exist or password was same.
-        // Let's try to insert if not exists just in case.
+
         $stmt = $pdo->prepare("SELECT id FROM users WHERE username = 'admin'");
         $stmt->execute();
         if ($stmt->rowCount() == 0) {

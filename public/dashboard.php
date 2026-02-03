@@ -8,7 +8,7 @@
             <li><a href="my_bookings.php">View Bookings (List/Delete)</a></li>
             <li><a href="search.php">Search Flights</a></li>
         </ul>
-        <!-- Simple summaries for dashboard feel -->
+
         <?php
         $flight_count = $pdo->query("SELECT COUNT(*) FROM flights")->fetchColumn();
         $booking_count = $pdo->query("SELECT COUNT(*) FROM bookings")->fetchColumn();

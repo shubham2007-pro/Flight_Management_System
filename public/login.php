@@ -1,5 +1,4 @@
 <?php
-// public/login.php
 require_once '../includes/functions.php';
 require_once '../config/db.php';
 
@@ -12,9 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = sanitize($_POST['username']);
     $password = $_POST['password'];
 
-    // Hardcoded Admin Check
     if ($username === 'admin' && $password === 'admin123') {
-        $_SESSION['user_id'] = 'admin'; // String ID for hardcoded admin
+        $_SESSION['user_id'] = 'admin'; 
         $_SESSION['username'] = 'Admin';
         $_SESSION['role'] = 'admin';
         
@@ -34,7 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         setFlashMessage('success', 'Welcome back, ' . $user['username']);
         
-        // If a normal user somehow has admin role in DB, we still allow it, but primarily users are normal.
         header("Location: index.php");
         exit;
     } else {

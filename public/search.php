@@ -1,14 +1,11 @@
 <?php
-// public/search.php
+
 require_once '../includes/functions.php';
 require_once '../config/db.php';
 
 $source_id = $_GET['source_id'] ?? '';
 $destination_id = $_GET['destination_id'] ?? '';
 $date = $_GET['date'] ?? '';
-
-// Basic validation or fallback if IDs are missing but names are present (advanced) 
-// For now, assume IDs are populated via the autocomplete or form submission.
 
 $sql = "SELECT f.*, a.name as airline_name, src.city as src_city, dest.city as dest_city, src.name as src_name, dest.name as dest_name
         FROM flights f
@@ -28,7 +25,7 @@ if ($destination_id) {
     $params[] = $destination_id;
 }
 if ($date) {
-    // Check flight date part
+
     $sql .= " AND DATE(f.departure_time) = ?";
     $params[] = $date;
 }

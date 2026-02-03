@@ -1,5 +1,4 @@
 <?php
-// public/ajax_search_airports.php
 require_once '../config/db.php';
 
 if (isset($_GET['term'])) {

@@ -1,5 +1,4 @@
 <?php
-// admin/bookings.php
 require_once '../includes/functions.php';
 require_once '../config/db.php';
 requireAdmin();

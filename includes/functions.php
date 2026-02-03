@@ -1,5 +1,4 @@
 <?php
-// includes/functions.php
 session_start();
 
 // CSRF Protection
@@ -17,7 +16,6 @@ function verifyCsrfToken($token) {
     return false;
 }
 
-// Input Sanitization
 function sanitize($data) {
     return htmlspecialchars(trim($data), ENT_QUOTES, 'UTF-8');
 }
